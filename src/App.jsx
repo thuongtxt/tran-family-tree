@@ -209,26 +209,19 @@ function Shell() {
 		if (error) throw Error(error.message);
 		await refresh();
 	}
-	if (!configured) return < div className = "mx-auto mt-20 max-w-xl rounded-2xl border bg-white p-8" > < h1 className = "text-2xl font-bold" > Gia Phả Việt· Cấu hình Supabase < /h1><p className="mt-4">Tạo file <code>.env</code > từ < code > .env.example < /code>, điền URL và publishable/anon
-	key của Supabase, sau đó chạy lại < code > npm run dev < /code>.</p > < p className = "mt-4 text-stone-500" > Xem README.md để tạo bảng, phân quyền và khởi tạo Super Admin. < /p></div > ;
-	if (loading) return < p className = "p-10 text-center" > Đang tải dữ liệu... < /p>;
-	return < div className = "min-h-screen bg-[#faf8f3] text-stone-800" > < header className = "border-b bg-white" > < div className = "mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-4" > < Link to = "/"
-	className = "flex items-center gap-2 font-bold text-xl text-amber-950" > < GitBranch / > GIA PHẢ VIỆT < /Link><nav className="flex flex-wrap items-center gap-3 text-sm"><NavLink to="/
-	" className="
-	hover: underline ">Cây gia phả</NavLink>{canEdit&&<NavLink to=" / admin " className="
-	hover: underline ">Quản trị</NavLink>}{profile?.role==='super_admin'&&<NavLink to=" / admin / accounts " className="
-	hover: underline ">Tài khoản</NavLink>}{session?<><span className="
-	hidden text - stone - 500 sm: inline ">{profile?.display_name||session.user.email} · {labels[profile?.role]||'Thành viên'}</span><button className="
-	flex items - center gap - 1 " onClick={async()=>{await supabase.auth.signOut();navigate('/');}}><LogOut size={16}/> Đăng xuất</button></>:<Link to=" / login " className="
-	flex items - center gap - 1 "><LogIn size={16}/> Đăng nhập</Link>}</nav></div></header> {
-			error && < div className = "mx-auto mt-3 max-w-7xl rounded-lg bg-red-50 p-3 text-sm text-red-700" > {
+	if (!configured) return < div className="mx-auto mt-20 max-w-xl rounded-2xl border bg-white p-8" > < h1 className="text-2xl font-bold" > Gia Phả Việt· Cấu hình Supabase < /h1><p className="mt-4">Tạo file <code>.env</code > từ < code > .env.example < /code>, điền URL và publishable/anon
+	key của Supabase, sau đó chạy lại < code > npm run dev < /code>.</p > < p className="mt-4 text-stone-500" > Xem README.md để tạo bảng, phân quyền và khởi tạo Super Admin. < /p></div > ;
+	if (loading) return < p className="p-10 text-center" > Đang tải dữ liệu... < /p>;
+	return < div className="min-h-screen bg-[#faf8f3] text-stone-800" > < header className="border-b bg-white" > < div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-4" > < Link to="/"
+	className="flex items-center gap-2 font-bold text-xl text-amber-950" > < GitBranch / > GIA PHẢ VIỆT < /Link><nav className="flex flex-wrap items-center gap-3 text-sm"><NavLink to="/" className="hover:underline">Cây gia phả</NavLink>{canEdit&&<NavLink to="/admin" className="hover:underline">Quản trị</NavLink>}{profile?.role==='super_admin'&&<NavLink to="/admin/accounts" className="hover:underline">Tài khoản</NavLink>}{session?<><span className="hidden text-stone-500 sm:inline">{profile?.display_name||session.user.email} · {labels[profile?.role]||'Thành viên'}</span><button className="flex items-center gap-1" onClick={async()=>{await supabase.auth.signOut();navigate('/');}}><LogOut size={16}/> Đăng xuất</button></>:<Link to="/login" className="flex items-center gap-1"><LogIn size={16}/> Đăng nhập</Link>}</nav></div></header> {
+			error && < div className="mx-auto mt-3 max-w-7xl rounded-lg bg-red-50 p-3 text-sm text-red-700" > {
 				error
-			} < button className = "ml-3 underline"
+			} < button className="ml-3 underline"
 			onClick = {
 				() => setError('')
 			} > Đóng < /button></div >
 		} <
-		main className = "mx-auto max-w-7xl p-4 md:p-6" > < Routes >
+		main className="mx-auto max-w-7xl p-4 md:p-6" > < Routes >
 		<
 		Route path = "/"
 	element = {
@@ -248,7 +241,7 @@ function Shell() {
 			<
 			Route path = "/login"
 			element = {
-				session ? < Navigate to = "/" / > : < Login / >
+				session ? < Navigate to="/" / > : < Login / >
 			}
 			/> <
 			Route path = "/admin"
@@ -274,8 +267,7 @@ function Shell() {
 				onRefresh = {
 					refresh
 				}
-				/>:<Navigate to="/login
-				"/>}/> <
+				/>:<Navigate to="/login"/>}/> <
 				Route path = "/admin/members/new"
 				element = {
 					canEdit ? < Editor members = {
@@ -290,8 +282,7 @@ function Shell() {
 					onSave = {
 						saveMember
 					}
-					/>:<Navigate to="/login
-					"/>}/> <
+					/>:<Navigate to="/login"/>}/> <
 					Route path = "/admin/members/:id"
 					element = {
 						canEdit ? < Editor members = {
@@ -306,8 +297,7 @@ function Shell() {
 						onSave = {
 							saveMember
 						}
-						/>:<Navigate to="/login
-						"/>}/> <
+						/>:<Navigate to="/login"/>}/> <
 						Route path = "/admin/accounts"
 						element = {
 							profile?.role === 'super_admin' ? < Accounts profiles = {
@@ -319,11 +309,10 @@ function Shell() {
 							onUpdate = {
 								updateProfile
 							}
-							/>:<Navigate to="/
-							"/>}/> <
+							/>:<Navigate to="/"/>}/> <
 							Route path = "*"
 							element = {
-								< Navigate to = "/" / >
+								< Navigate to="/" / >
 							}
 							/> <
 							/Routes></main > < /div>;
@@ -353,10 +342,10 @@ function Shell() {
 								else if (register) setMessage('Đã gửi yêu cầu đăng ký. Kiểm tra email xác nhận (nếu được bật), sau đó đăng nhập.');
 								else navigate('/');
 							}
-							return < div className = "mx-auto mt-10 max-w-md rounded-2xl border bg-white p-7 shadow-sm" > < h1 className = "mb-5 text-2xl font-bold" > {
+							return < div className="mx-auto mt-10 max-w-md rounded-2xl border bg-white p-7 shadow-sm" > < h1 className="mb-5 text-2xl font-bold" > {
 								register ? 'Đăng ký tài khoản' : 'Đăng nhập Gia Phả Việt'
 							} < /h1><form onSubmit={submit} className="space-y-4">{register&&<label className="block text-sm">Họ tên<input className={input} value={name} onChange={e=>setName(e.target.value)} required/ > < /label>}<label className="block text-sm">Email<input className={input} type="email" value={email} onChange={e=>setEmail(e.target.value)} required/ > < /label><label className="block text-sm">Mật khẩu<input className={input} type="password" minLength={6} value={password} onChange={e=>setPassword(e.target.value)} required/ > < /label><button className={btn+' w-full'} disabled={busy}>{busy?'Đang xử lý...':register?'Đăng ký':'Đăng nhập'}</button > < /form>{message&&<p className="mt-3 text-sm text-amber-900">{message}</p >
-						} < button className = "mt-5 text-sm text-amber-900 underline"
+						} < button className="mt-5 text-sm text-amber-900 underline"
 						onClick = {
 							() => {
 								setRegister(!register);
@@ -388,10 +377,10 @@ function Shell() {
 								a.click();
 								URL.revokeObjectURL(url);
 							}
-							return < > < div className = "mb-5 flex flex-wrap items-center justify-between gap-3" > < div > < h1 className = "text-3xl font-bold text-amber-950" > Cây gia phả dòng họ < /h1><p className="mt-1 text-stone-500">{members.length} thành viên · {new Set(members.map(m=>m.generation)).size} thế hệ</p > < /div><button onClick={exportJson} className="flex items-center gap-2 rounded-xl border bg-white px-4 py-2"><Download size={16}/ > Xuất JSON < /button></div > < div className = "mb-4 grid gap-3 sm:grid-cols-4" > < input className = {
+							return < > < div className="mb-5 flex flex-wrap items-center justify-between gap-3" > < div > < h1 className="text-3xl font-bold text-amber-950" > Cây gia phả dòng họ < /h1><p className="mt-1 text-stone-500">{members.length} thành viên · {new Set(members.map(m=>m.generation)).size} thế hệ</p > < /div><button onClick={exportJson} className="flex items-center gap-2 rounded-xl border bg-white px-4 py-2"><Download size={16}/ > Xuất JSON < /button></div > < div className="mb-4 grid gap-3 sm:grid-cols-4" > < input className = {
 								input + ' sm:col-span-2'
 							}
-							placeholder = "Tìm tên, biệt danh, chi họ, đời thứ..."
+							placeholder="Tìm tên, biệt danh, chi họ, đời thứ..."
 							value = {
 								query
 							}
@@ -415,7 +404,7 @@ function Shell() {
 									}
 									onChange = {
 										e => setStatus(e.target.value)
-									} > < option value = "all" > Tất cả < /option><option value="alive">Còn sống</option > < option value = "deceased" > Đã mất < /option></select > < /div><div className="mb-3 flex gap-2"><button className={view==='tree'?btn:'rounded-xl border bg-white px-4 py-2'} onClick={()=>setView('tree')}>Sơ đồ</button > < button className = {
+									} > < option value="all" > Tất cả < /option><option value="alive">Còn sống</option > < option value="deceased" > Đã mất < /option></select > < /div><div className="mb-3 flex gap-2"><button className={view==='tree'?btn:'rounded-xl border bg-white px-4 py-2'} onClick={()=>setView('tree')}>Sơ đồ</button > < button className = {
 										view === 'list' ? btn : 'rounded-xl border bg-white px-4 py-2'
 									}
 									onClick = {
@@ -433,18 +422,18 @@ function Shell() {
 										collapsed = {
 											collapsed
 										}
-										/></ReactFlowProvider > : < div className = "grid gap-2 md:grid-cols-2" > {
+										/></ReactFlowProvider > : < div className="grid gap-2 md:grid-cols-2" > {
 											filtered.map(m => < button key = {
 													m.id
 												}
 												onClick = {
 													() => setSelected(m.id)
 												}
-												className = "rounded-xl border bg-white p-4 text-left hover:border-amber-700" > < b > {
+												className="rounded-xl border bg-white p-4 text-left hover:border-amber-700" > < b > {
 													m.fullName
 												} < /b>{m.nickname && <p className="text-sm text-stone-500">Biệt danh: {m.nickname}</p>}<p className="text-sm text-stone-500">Đời thứ {m.generation} · {m.branch} · {m.isAlive?'Còn sống':'Đã mất'}</p > < /button>)}</div >
 											} {
-												filtered.length === 0 && < p className = "mt-4" > Không tìm thấy thành viên phù hợp. < /p>}{person&&<MemberDrawer member={person} members={members} onClose={()=>setSelected('')} onEdit={onEdit} onAdd={()=>{}} onToggle={id=>setCollapsed(v=>v.includes(id)?v.filter(x=>x!==id):[...v,id])} collapsed={collapsed} admin={canEdit}/ >
+												filtered.length === 0 && < p className="mt-4" > Không tìm thấy thành viên phù hợp. < /p>}{person&&<MemberDrawer member={person} members={members} onClose={()=>setSelected('')} onEdit={onEdit} onAdd={()=>{}} onToggle={id=>setCollapsed(v=>v.includes(id)?v.filter(x=>x!==id):[...v,id])} collapsed={collapsed} admin={canEdit}/ >
 											} < />}
 
 											function Dashboard({
@@ -489,31 +478,7 @@ function Shell() {
 														setMessage(err.message)
 													}
 												}
-												return < > < div className = "mb-5 flex flex-wrap justify-between gap-3" > < div > < h1 className = "text-3xl font-bold" > Bảng điều khiển < /h1><p className="text-stone-500">{labels[profile.role]} · {editable.length} hồ sơ được phép quản lý</p > < /div><Link className={btn+' flex items-center gap-2'} to="/admin / members / new "><Plus size={16}/> Thêm thành viên</Link></div>{message&&<p className="
-												mb - 3 rounded - lg bg - amber - 50 p - 3 text - sm ">{message}</p>}<div className="
-												mb - 5 grid grid - cols - 2 gap - 3 md: grid - cols - 3 ">{[['Thành viên',members.length],['Chi họ',branches.length],['Đời',new Set(members.map(m=>m.generation)).size]].map(([k,v])=><div key={k} className="
-												rounded - xl border bg - white p - 5 "><p className="
-												text - sm text - stone - 500 ">{k}</p><b className="
-												text - 3 xl ">{v}</b></div>)}</div>{profile.role==='super_admin'&&<form onSubmit={createBranch} className="
-												mb - 5 flex max - w - lg gap - 2 "><input className={input} placeholder="
-												Tên chi họ mới " value={branchName} onChange={e=>setBranchName(e.target.value)} required/><button className={btn}>Tạo chi</button></form>}<div className="
-												overflow - x - auto rounded - xl border bg - white "><table className="
-												w - full text - left text - sm "><thead className="
-												bg - stone - 100 "><tr><th className="
-												p - 3 ">Thành viên</th><th className="
-												p - 3 ">Đời</th><th className="
-												p - 3 ">Chi họ</th><th className="
-												p - 3 ">Công khai</th><th className="
-												p - 3 ">Thao tác</th></tr></thead><tbody>{members.map(m=><tr key={m.id} className="
-												border - t "><td className="
-												p - 3 font - medium ">{m.fullName}{m.nickname && <div className="text-sm font-normal text-stone-500">Biệt danh: {m.nickname}</div>}</td><td className="
-												p - 3 ">{m.generation}</td><td className="
-												p - 3 ">{m.branch}</td><td className="
-												p - 3 ">{m.isPublic?'Có':'Không'}</td><td className="
-												p - 3 ">{canEditMember(m)?<><button onClick={()=>navigate('/admin/members/'+m.id)} className="
-												mr - 3 text - amber - 900 underline ">Sửa</button><button onClick={()=>remove(m)} className="
-												text - red - 700 underline ">Xóa</button></>:'Chỉ xem'}</td></tr>)}</tbody></table></div><p className="
-												mt - 3 text - xs text - stone - 500 ">Xuất JSON tại trang cây gia phả. Nhập hàng loạt cần quy trình xác thực dữ liệu và quan hệ trước khi bật trên máy chủ.</p></>}
+												return < > < div className="mb-5 flex flex-wrap justify-between gap-3" > < div > < h1 className="text-3xl font-bold" > Bảng điều khiển < /h1><p className="text-stone-500">{labels[profile.role]} · {editable.length} hồ sơ được phép quản lý</p > < /div><Link className={btn+' flex items-center gap-2'} to="/admin/members/new"><Plus size={16}/> Thêm thành viên</Link></div>{message&&<p className="mb-3 rounded-lg bg-amber-50 p-3 text-sm">{message}</p>}<div className="mb-5 grid grid-cols-2 gap-3 md:grid-cols-3">{[['Thành viên',members.length],['Chi họ',branches.length],['Đời',new Set(members.map(m=>m.generation)).size]].map(([k,v])=><div key={k} className="rounded-xl border bg-white p-5"><p className="text-sm text-stone-500">{k}</p><b className="text-3xl">{v}</b></div>)}</div>{profile.role==='super_admin'&&<form onSubmit={createBranch} className="mb-5 flex max-w-lg gap-2"><input className={input} placeholder="Tên chi họ mới" value={branchName} onChange={e=>setBranchName(e.target.value)} required/><button className={btn}>Tạo chi</button></form>}<div className="overflow-x-auto rounded-xl border bg-white"><table className="w-full text-left text-sm"><thead className="bg-stone-100"><tr><th className="p-3">Thành viên</th><th className="p-3">Đời</th><th className="p-3">Chi họ</th><th className="p-3">Công khai</th><th className="p-3">Thao tác</th></tr></thead><tbody>{members.map(m=><tr key={m.id} className="border-t"><td className="p-3 font-medium">{m.fullName}{m.nickname && <div className="text-sm font-normal text-stone-500">Biệt danh: {m.nickname}</div>}</td><td className="p-3">{m.generation}</td><td className="p-3">{m.branch}</td><td className="p-3">{m.isPublic?'Có':'Không'}</td><td className="p-3">{canEditMember(m)?<><button onClick={()=>navigate('/admin/members/'+m.id)} className="mr-3 text-amber-900 underline">Sửa</button><button onClick={()=>remove(m)} className="text-red-700 underline">Xóa</button></>:'Chỉ xem'}</td></tr>)}</tbody></table></div><p className="mt-3 text-xs text-stone-500">Xuất JSON tại trang cây gia phả. Nhập hàng loạt cần quy trình xác thực dữ liệu và quan hệ trước khi bật trên máy chủ.</p></>}
 
 												function Editor({
 													members,
@@ -548,62 +513,22 @@ function Shell() {
 														[k]: v
 													}));
 													const editableBranches = profile.role === 'super_admin' ? branches : branches.filter(b => b.id === profile.branch_id);
-													if (id && !current) return < p > Không tìm thấy hồ sơ hoặc bạn không có quyền truy cập. < /p>;if(current&&profile.role!=='super_admin'&&current.branchId!==profile.branch_id)return <Navigate to="/admin
-													"/>;async function submit(e){e.preventDefault();setBusy(true);setError('');try{await onSave(form,id);navigate('/admin')}catch(err){setError(err.message)}finally{setBusy(false)}}return <div className="
-													mx - auto max - w - 3 xl "><div className="
-													mb - 5 "><Link to=" / admin " className="
-													text - sm text - amber - 900 underline ">← Trở về quản trị</Link><h1 className="
-													mt - 2 text - 3 xl font - bold ">{id?'Chỉnh sửa hồ sơ':'Thêm thành viên'}</h1></div><form onSubmit={submit} className="
-													grid gap - 4 rounded - 2 xl border bg - white p - 6 sm: grid - cols - 2 ">{error&&<p className="
-													sm: col - span - 2 rounded - lg bg - red - 50 p - 3 text - red - 700 ">{error}</p>}<Field label="
-													Họ và tên "><input required className={input} value={form.fullName} onChange={e=>change('fullName',e.target.value)}/></Field><Field label="Biệt danh"><input className={input} value={form.nickname} onChange={e=>change('nickname',e.target.value)} placeholder="Không bắt buộc"/></Field><Field label="
-													Giới tính "><select className={input} value={form.gender} onChange={e=>change('gender',e.target.value)}><option value="
-													male ">Nam</option><option value="
-													female ">Nữ</option></select></Field><Field label="
-													Đời thứ "><input type="
-													number " min="
-													1 " required className={input} value={form.generation} onChange={e=>change('generation',e.target.value)}/></Field><Field label="
-													Chi họ "><select className={input} value={form.branchId} onChange={e=>change('branchId',e.target.value)} required><option value="
-													">Chọn chi họ</option>{editableBranches.map(b=><option key={b.id} value={b.id}>{b.name}</option>)}</select></Field><Field label="
-													Ngày sinh(dương lịch)
-													"><input type="
-													date " className={input} value={form.birthDate} onChange={e=>change('birthDate',e.target.value)}/></Field><Field label="
-													Trạng thái "><select className={input} value={String(form.isAlive)} onChange={e=>change('isAlive',e.target.value==='true')}><option value="
-													true ">Còn sống</option><option value="
-													false ">Đã mất</option></select></Field>{!form.isAlive&&<><Field label="
-													Ngày mất(ngày ghi nhận)
-													"><input type="
-													date " className={input} value={form.deathDate} onChange={e=>change('deathDate',e.target.value)}/></Field><Field label="
-													Lịch ngày giỗ "><select className={input} value={form.deathCalendar} onChange={e=>change('deathCalendar',e.target.value)}><option value="
-													solar ">Dương lịch</option><option value="
-													lunar ">Âm lịch</option></select></Field></>}<Field label="
-													Cha / mẹ trong dòng họ "><select className={input} value={form.parentId} onChange={e=>change('parentId',e.target.value)}><option value="
-													">Không có</option>{members.filter(m=>m.id!==id&&m.generation===Number(form.generation)-1).map(m=><option key={m.id} value={m.id}>{m.fullName}</option>)}</select></Field><Field label="
-													Vợ / chồng "><select className={input} value={form.spouseId} onChange={e=>change('spouseId',e.target.value)}><option value="
-													">Không có</option>{members.filter(m=>m.id!==id&&m.generation===Number(form.generation)).map(m=><option key={m.id} value={m.id}>{m.fullName}</option>)}</select></Field><Field label="
-													Con thứ "><input className={input} type="
-													number " min="
-													1 " value={form.orderInFamily} onChange={e=>change('orderInFamily',e.target.value)}/></Field><Field label="
-													URL ảnh đại diện "><input className={input} type="
-													url " value={form.avatarUrl} onChange={e=>change('avatarUrl',e.target.value)}/></Field><Field label="
-													Nơi an táng "><input className={input} value={form.burialPlace} onChange={e=>change('burialPlace',e.target.value)}/></Field><Field label="
-													Hiển thị công khai "><label className="
-													flex gap - 2 pt - 2 "><input type="
-													checkbox " checked={form.isPublic} onChange={e=>change('isPublic',e.target.checked)}/> Cho phép khách xem hồ sơ</label></Field><div className="
-													sm: col - span - 2 "><Field label="
-													Tiểu sử "><textarea rows="
-													4 " className={input} value={form.bio} onChange={e=>change('bio',e.target.value)}/></Field></div><div className="
-													sm: col - span - 2 flex gap - 3 "><button disabled={busy} className={btn}>{busy?'Đang lưu...':'Lưu thành viên'}</button><button type="
-													button " className="
-													rounded - xl border px - 4 py - 2 " onClick={()=>navigate('/admin')}>Hủy</button></div></form></div>}
-
-													function Field({
+													if (id && !current) return < p > Không tìm thấy hồ sơ hoặc bạn không có quyền truy cập. < /p>;if(current&&profile.role!=='super_admin'&&current.branchId!==profile.branch_id)return <Navigate to="/admin"/>;async function submit(e){e.preventDefault();setBusy(true);setError('');try{await onSave(form,id);navigate('/admin')}catch(err){setError(err.message)}finally{setBusy(false)}}return <div className="member-editor">
+<Link to="/admin" className="editor-back">← Trở về quản trị</Link>
+<div className="editor-heading"><div><p className="editor-eyebrow">QUẢN LÝ GIA PHẢ</p><h1>{id?'Chỉnh sửa hồ sơ':'Thêm thành viên'}</h1><p>Cập nhật thông tin và gìn giữ lịch sử dòng họ.</p></div></div>
+<form onSubmit={submit} className="editor-layout">
+<aside className="editor-summary"><div className="editor-avatar">{form.fullName.trim().split(/\s+/).slice(-2).map(x=>x[0]).join('').toUpperCase()||'?'}</div><h2>{form.fullName||'Thành viên mới'}</h2><p>{form.nickname||'Hồ sơ gia phả'}</p><div className="editor-meta">Đời thứ {form.generation} · {form.isAlive?'Còn sống':'Đã mất'}</div><p>Kiểm tra thông tin trước khi lưu. Các trường bắt buộc gồm họ tên, đời và chi họ.</p></aside>
+<div className="editor-content">{error&&<p role="alert" className="rounded-lg bg-red-50 p-3 text-red-700">{error}</p>}
+<section className="editor-section"><h2>Thông tin cá nhân</h2><p>Thông tin nhận diện và tình trạng thành viên.</p><div className="editor-grid"><Field label="Họ và tên"><input required className={input} value={form.fullName} onChange={e=>change('fullName',e.target.value)}/></Field><Field label="Biệt danh"><input className={input} value={form.nickname} onChange={e=>change('nickname',e.target.value)} placeholder="Không bắt buộc"/></Field><Field label="Giới tính"><select className={input} value={form.gender} onChange={e=>change('gender',e.target.value)}><option value="male">Nam</option><option value="female">Nữ</option></select></Field><Field label="Ngày sinh(dương lịch)"><input type="date" className={input} value={form.birthDate} onChange={e=>change('birthDate',e.target.value)}/></Field><Field label="Trạng thái"><select className={input} value={String(form.isAlive)} onChange={e=>change('isAlive',e.target.value==='true')}><option value="true">Còn sống</option><option value="false">Đã mất</option></select></Field><Field label="URL ảnh đại diện"><input className={input} type="url" value={form.avatarUrl} onChange={e=>change('avatarUrl',e.target.value)}/></Field>{!form.isAlive&&<><Field label="Ngày mất(ngày ghi nhận)"><input type="date" className={input} value={form.deathDate} onChange={e=>change('deathDate',e.target.value)}/></Field><Field label="Lịch ngày giỗ"><select className={input} value={form.deathCalendar} onChange={e=>change('deathCalendar',e.target.value)}><option value="solar">Dương lịch</option><option value="lunar">Âm lịch</option></select></Field></>}</div></section><section className="editor-section"><h2>Quan hệ gia phả</h2><p>Xác định vị trí của thành viên trong dòng họ.</p><div className="editor-grid"><Field label="Đời thứ"><input type="number" min="1" required className={input} value={form.generation} onChange={e=>change('generation',e.target.value)}/></Field><Field label="Chi họ"><select className={input} value={form.branchId} onChange={e=>change('branchId',e.target.value)} required><option value="">Chọn chi họ</option>{editableBranches.map(b=><option key={b.id} value={b.id}>{b.name}</option>)}</select></Field><Field label="Cha / mẹ trong dòng họ"><select className={input} value={form.parentId} onChange={e=>change('parentId',e.target.value)}><option value="">Không có</option>{members.filter(m=>m.id!==id&&m.generation===Number(form.generation)-1).map(m=><option key={m.id} value={m.id}>{m.fullName}</option>)}</select></Field><Field label="Vợ / chồng"><select className={input} value={form.spouseId} onChange={e=>change('spouseId',e.target.value)}><option value="">Không có</option>{members.filter(m=>m.id!==id&&m.generation===Number(form.generation)).map(m=><option key={m.id} value={m.id}>{m.fullName}</option>)}</select></Field><Field label="Con thứ"><input className={input} type="number" min="1" value={form.orderInFamily} onChange={e=>change('orderInFamily',e.target.value)}/></Field></div></section><section className="editor-section"><h2>Tiểu sử và lưu niệm</h2><p>Ghi lại những thông tin có ý nghĩa với dòng họ.</p><div className="editor-grid"><Field label="Nơi an táng"><input className={input} value={form.burialPlace} onChange={e=>change('burialPlace',e.target.value)}/></Field><div className="editor-wide"><Field label="Tiểu sử"><textarea rows="4" className={input} value={form.bio} onChange={e=>change('bio',e.target.value)}/></Field></div></div></section><section className="editor-section"><h2>Quyền riêng tư</h2><p>Chỉ bật công khai khi được phép chia sẻ.</p><div className="editor-grid"><Field label="Hiển thị công khai"><span className="flex gap-2 pt-2"><input type="checkbox" checked={form.isPublic} onChange={e=>change('isPublic',e.target.checked)}/> Cho phép khách xem hồ sơ</span></Field></div></section>
+<div className="editor-actions"><button type="button" className="rounded-xl border px-4 py-2" onClick={()=>navigate('/admin')}>Hủy bỏ</button><button disabled={busy} className={btn}>{busy?'Đang lưu...':'Lưu thành viên'}</button></div>
+</div></form></div>}
+function Field({
 														label,
 														children
 													}) {
-														return < label className = "block text-sm font-medium" > {
+														return < label className="block text-sm font-medium" > {
 															label
-														} < div className = "mt-1" > {
+														} < div className="mt-1" > {
 															children
 														} < /div></label >
 													}
@@ -630,10 +555,10 @@ function Shell() {
 																setMessage(e.message)
 															}
 														}
-														return < > < h1 className = "mb-2 text-3xl font-bold" > Quản lý tài khoản < /h1><p className="mb-5 text-sm text-stone-500">Người dùng đăng ký qua trang Đăng nhập. Super Admin cấp quyền ở đây. Không được xóa Super Admin cuối cùng.</p > {
-															message && < p className = "mb-4 rounded-lg bg-amber-50 p-3" > {
+														return < > < h1 className="mb-2 text-3xl font-bold" > Quản lý tài khoản < /h1><p className="mb-5 text-sm text-stone-500">Người dùng đăng ký qua trang Đăng nhập. Super Admin cấp quyền ở đây. Không được xóa Super Admin cuối cùng.</p > {
+															message && < p className="mb-4 rounded-lg bg-amber-50 p-3" > {
 																message
-															} < /p>}<div className="space-y-3">{profiles.map(p=><div key={p.user_id} className="grid gap-3 rounded-xl border bg-white p-4 md:grid-cols-3"><div><b>{p.display_name||'Chưa đặt tên'}</b > < p className = "break-all text-xs text-stone-500" > {
+															} < /p>}<div className="space-y-3">{profiles.map(p=><div key={p.user_id} className="grid gap-3 rounded-xl border bg-white p-4 md:grid-cols-3"><div><b>{p.display_name||'Chưa đặt tên'}</b > < p className="break-all text-xs text-stone-500" > {
 																p.user_id
 															} < /p></div > < select className = {
 																input
@@ -643,8 +568,8 @@ function Shell() {
 															}
 															onChange = {
 																e => update(p.user_id, 'branch_id', e.target.value || null)
-															} > < option value = "" > Chưa gán chi họ < /option>{branches.map(b=><option key={b.id} value={b.id}>{b.name}</option > )
-													} < /select><select className={input} value={p.role} onChange={e=>update(p.user_id,'role',e.target.value)}><option value="member">Thành viên</option > < option value = "branch_admin" > Quản trị chi họ < /option><option value="super_admin">Super Admin</option > < /select></div > )
+															} > < option value="" > Chưa gán chi họ < /option>{branches.map(b=><option key={b.id} value={b.id}>{b.name}</option > )
+													} < /select><select className={input} value={p.role} onChange={e=>update(p.user_id,'role',e.target.value)}><option value="member">Thành viên</option > < option value="branch_admin" > Quản trị chi họ < /option><option value="super_admin">Super Admin</option > < /select></div > )
 											} < /div></ >
 										}
 										export default function App() {

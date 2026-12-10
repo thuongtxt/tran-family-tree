@@ -89,7 +89,7 @@ export default function FamilyTreeCanvas({
 					strokeWidth: 2
 				}
 			});
-			if (m.spouseId && m.id < m.spouseId && ids.has(m.spouseId)) edges.push({
+			if (m.spouseId && m.id <m.spouseId && ids.has(m.spouseId)) edges.push({
 				id: 's' + m.id,
 				source: m.id,
 				target: m.spouseId,
@@ -106,7 +106,7 @@ export default function FamilyTreeCanvas({
 			edges
 		};
 	}, [members, collapsed]);
-	return < div className = "h-[65vh] min-h-[450px] overflow-hidden rounded-2xl border border-stone-200 bg-[#fbfaf7]" > < ReactFlow nodes = {
+	return <div className = "h-[65vh] min-h-[450px] overflow-hidden rounded-2xl border border-stone-200 bg-[#fbfaf7]" > <ReactFlow nodes = {
 		nodes
 	}
 	edges = {
@@ -123,15 +123,15 @@ export default function FamilyTreeCanvas({
 	}
 	maxZoom = {
 		2
-	} > < Background color = "#e5e0d6"
+	} > <Background color = "#e5e0d6"
 	gap = {
 		22
 	}
-	/><Controls/ > < MiniMap pannable zoomable / > < Focus focusId = {
+	/><Controls/> <MiniMap pannable zoomable /> <Focus focusId = {
 		focusId
 	}
 	nodes = {
 		nodes
 	}
-	/></ReactFlow > < /div>;
+	/></ReactFlow > </div>;
 }
